@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- PWA -->
+    <link rel="manifest" href="/worship/manifest.json" />
+    <meta name="theme-color" content="#7c6af7" />
+
+    <!-- iOS / Safari -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="WorshipFlow" />
+    <link rel="apple-touch-icon" href="/worship/apple-touch-icon.png" />
+
+    <!-- General -->
+    <meta name="description" content="Pads en tiempo real para worship y eventos" />
+    <title>WorshipFlow</title>
+    <link rel="icon" href="/worship/icon-192.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Registrar Service Worker para offline
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/worship/sw.js', { scope: '/worship/' })
+            .then(() => console.log('SW registrado ✅'))
+            .catch(e => console.warn('SW error:', e));
+        });
+      }
+    </script>
+  </body>
+</html>
